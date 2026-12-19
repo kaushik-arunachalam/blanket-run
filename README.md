@@ -149,6 +149,8 @@ npm run race              # or: node race.mjs --url <ApiUrl> --bundle 1 --count 
 
 New AWS accounts often run only 10 Lambda functions at once. Claims refused by that limit, or answered `503 BUSY`, never changed anything. The script sends them again and reports how many it re-sent.
 
+The race writes to the same tables the app shows, so it adds about 51 lines to the activity feed: one claim, 49 refusals and one return. Use the app's reset to put the demo data back before a demo.
+
 **Remove everything**: `npm run destroy` (in `infra/`) deletes the API, the functions, all five tables with their data, and the logs. `cdk bootstrap` leaves a small `CDKToolkit` stack (an S3 bucket and IAM roles). If no other CDK app uses it, delete it in the CloudFormation console after emptying its bucket.
 
 **Cost**: a few cents for a hackathon's worth of traffic. HTTP API is about $1 per million requests. Lambda and on-demand DynamoDB are charged per request, and demo traffic stays within Lambda's free tier. Logs are kept for one week.
